@@ -67,7 +67,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-landing-page-2026-08-0.rule: "Host(`${VERSION_SLUG}.${BASE_DOMAIN}`)"
-      traefik.http.routers.tech-atlas-landing-page-2026-08-0.entrypoints: web
+      traefik.http.routers.tech-atlas-landing-page-2026-08-0.entrypoints: public
 
   dashboard-ui:
     <<: *frontend-defaults
@@ -76,7 +76,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-dashboard-ui-2026-08-0.rule: "Host(`dashboard${DOMAIN_SLUG}.${BASE_DOMAIN}`) && (!PathPrefix(`/api`))"
-      traefik.http.routers.tech-atlas-dashboard-ui-2026-08-0.entrypoints: web
+      traefik.http.routers.tech-atlas-dashboard-ui-2026-08-0.entrypoints: public
 
   dashboard-be:
     <<: *backend-defaults
@@ -87,7 +87,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-dashboard-be-2026-08-0.rule: "Host(`dashboard${DOMAIN_SLUG}.${BASE_DOMAIN}`) && PathPrefix(`/api`)"
-      traefik.http.routers.tech-atlas-dashboard-be-2026-08-0.entrypoints: web
+      traefik.http.routers.tech-atlas-dashboard-be-2026-08-0.entrypoints: public
 
   admin-ui:
     <<: *frontend-defaults
@@ -96,7 +96,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-admin-ui-2026-08-0.rule: "Host(`admin${DOMAIN_SLUG}.${BASE_DOMAIN}`) && (!PathPrefix(`/api`))"
-      traefik.http.routers.tech-atlas-admin-ui-2026-08-0.entrypoints: web
+      traefik.http.routers.tech-atlas-admin-ui-2026-08-0.entrypoints: public
 
   scraper-be:
     <<: *backend-defaults
@@ -107,7 +107,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-scraper-be-2026-08-0.rule: "Host(`admin${DOMAIN_SLUG}.${BASE_DOMAIN}`) && PathPrefix(`/api/scraper`)"
-      traefik.http.routers.tech-atlas-scraper-be-2026-08-0.entrypoints: web
+      traefik.http.routers.tech-atlas-scraper-be-2026-08-0.entrypoints: public
 
   transformer-be:
     <<: *backend-defaults
@@ -118,7 +118,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-transformer-be-2026-08-0.rule: "Host(`admin${DOMAIN_SLUG}.${BASE_DOMAIN}`) && PathPrefix(`/api/transformer`)"
-      traefik.http.routers.tech-atlas-transformer-be-2026-08-0.entrypoints: web
+      traefik.http.routers.tech-atlas-transformer-be-2026-08-0.entrypoints: public
 
 networks:
   tech_atlas:

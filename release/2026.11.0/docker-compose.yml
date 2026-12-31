@@ -75,7 +75,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-landing-page-2026-11-0.rule: "Host(`${LANDING_PAGE_SLUG}${DOMAIN_SLUG}${BASE_DOMAIN}`)"
-      traefik.http.routers.tech-atlas-landing-page-2026-11-0.entrypoints: web
+      traefik.http.routers.tech-atlas-landing-page-2026-11-0.entrypoints: public
 
   dashboard-ui:
     <<: *frontend-defaults
@@ -84,7 +84,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-dashboard-ui-2026-11-0.rule: "Host(`${DASHBOARD_SLUG}${DOMAIN_SLUG}${BASE_DOMAIN}`) && (!PathPrefix(`/api`))"
-      traefik.http.routers.tech-atlas-dashboard-ui-2026-11-0.entrypoints: web
+      traefik.http.routers.tech-atlas-dashboard-ui-2026-11-0.entrypoints: public
 
   dashboard-be:
     <<: *backend-defaults
@@ -95,7 +95,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-dashboard-be-2026-11-0.rule: "Host(`${DASHBOARD_SLUG}${DOMAIN_SLUG}${BASE_DOMAIN}`) && PathPrefix(`/api`)"
-      traefik.http.routers.tech-atlas-dashboard-be-2026-11-0.entrypoints: web
+      traefik.http.routers.tech-atlas-dashboard-be-2026-11-0.entrypoints: public
 
   admin-ui:
     <<: *frontend-defaults
@@ -104,7 +104,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-admin-ui-2026-11-0.rule: "Host(`${ADMIN_SLUG}${DOMAIN_SLUG}${BASE_DOMAIN}`) && (!PathPrefix(`/api`))"
-      traefik.http.routers.tech-atlas-admin-ui-2026-11-0.entrypoints: web
+      traefik.http.routers.tech-atlas-admin-ui-2026-11-0.entrypoints: public
 
   admin-be:
     <<: *backend-defaults
@@ -115,7 +115,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-admin-be-2026-11-0.rule: "Host(`${ADMIN_SLUG}${DOMAIN_SLUG}${BASE_DOMAIN}`) && PathPrefix(`/api/admin`)"
-      traefik.http.routers.tech-atlas-admin-be-2026-11-0.entrypoints: web
+      traefik.http.routers.tech-atlas-admin-be-2026-11-0.entrypoints: public
 
   photon:
     image: rtuszik/photon-docker:latest

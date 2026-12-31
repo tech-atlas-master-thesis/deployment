@@ -82,7 +82,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-landing-page.rule: "Host(`${LANDING_PAGE_SLUG}${DOMAIN_SLUG}${BASE_DOMAIN}`)"
-      traefik.http.routers.tech-atlas-landing-page.entrypoints: web
+      traefik.http.routers.tech-atlas-landing-page.entrypoints: public
 
   dashboard-ui:
     <<: *frontend-defaults
@@ -92,7 +92,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-dashboard-ui.rule: "Host(`${DASHBOARD_SLUG}${DOMAIN_SLUG}${BASE_DOMAIN}`) && (!PathPrefix(`/api`))"
-      traefik.http.routers.tech-atlas-dashboard-ui.entrypoints: web
+      traefik.http.routers.tech-atlas-dashboard-ui.entrypoints: public
 
   dashboard-be:
     <<: *backend-defaults
@@ -104,7 +104,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-dashboard-be.rule: "Host(`${DASHBOARD_SLUG}${DOMAIN_SLUG}${BASE_DOMAIN}`) && PathPrefix(`/api`)"
-      traefik.http.routers.tech-atlas-dashboard-be.entrypoints: web
+      traefik.http.routers.tech-atlas-dashboard-be.entrypoints: public
 
   admin-ui:
     <<: *frontend-defaults
@@ -114,7 +114,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-admin-ui.rule: "Host(`${ADMIN_SLUG}${DOMAIN_SLUG}${BASE_DOMAIN}`) && (!PathPrefix(`/api`))"
-      traefik.http.routers.tech-atlas-admin-ui.entrypoints: web
+      traefik.http.routers.tech-atlas-admin-ui.entrypoints: public
 
   admin-be:
     <<: *backend-defaults
@@ -128,7 +128,7 @@ services:
     labels:
       <<: *common-labels
       traefik.http.routers.tech-atlas-admin-be.rule: "Host(`${ADMIN_SLUG}${DOMAIN_SLUG}${BASE_DOMAIN}`) && PathPrefix(`/api/admin`)"
-      traefik.http.routers.tech-atlas-admin-be.entrypoints: web
+      traefik.http.routers.tech-atlas-admin-be.entrypoints: public
 
   photon:
     image: rtuszik/photon-docker:latest
